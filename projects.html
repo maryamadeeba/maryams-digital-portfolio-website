@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Maryam Adeeba</title>
+  <meta name="description" content="Every project by Maryam Adeeba as a folder: research, ML and data, full-stack apps, automation and hardware.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@500;700&display=swap">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="styles/folders.css">
+  <link rel="stylesheet" href="styles/motion.css">
+  <link rel="stylesheet" href="styles/bento.css">
+  <link rel="icon" href="assets/sprites/folder.svg" type="image/svg+xml">
+  <script type="module" src="src/projects-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to the projects</a>
+  <div class="page">
+  <header class="top"></header>
+
+  <main>
+    <section class="bento page-b" aria-labelledby="projects-title">
+      <div class="cell cell--grid page-b__copy">
+        <a class="crumb" href="./#map"><span aria-hidden="true">←</span> back to the system map</a>
+        <div><span class="chip chip--violet">~/maryam/projects/</span></div>
+        <h1 id="projects-title" class="page-b__title">Every project, one folder each</h1>
+        <p class="page-b__intro">Hover a folder to peek at its files. Open it to read the full README: the problem, what I built, results, and the courses it used.</p>
+        <p class="page-b__badge"><span class="badge" id="projects-count">FOLDERS</span></p>
+        <nav class="jump" aria-label="On this page"></nav>
+      </div>
+      <div class="cell cell--lime page-b__art" aria-hidden="true">
+        <div class="uiwin" style="--bar: var(--lime)"><div class="uiwin__bar"><span class="uiwin__dots"><i></i><i></i><i></i></span><span>projects/</span></div><div class="uiwin__body"><img class="px" src="assets/sprites/folder.svg" alt="" width="128" height="104"><img class="px" src="assets/scene/sparkle-blue.svg" alt="" width="40" height="40"></div></div>
+      </div>
+    </section>
+
+    <section id="projects" class="sec" aria-label="All project folders">
+      <div class="wrap">
+        <div id="projects-mount"></div>
+        <noscript><p class="noscript">The project folders need JavaScript to open.</p></noscript>
+      </div>
+    </section>
+
+    <section class="cell cell--violet end-b" aria-labelledby="end-title">
+      <span class="starburst" aria-hidden="true"></span>
+      <h2 id="end-title">Let's build something amazing together.</h2>
+      <a class="node-term node-term--dark" href="./#contact">End: Let's build something</a>
+    </section>
+  </main>
+
+  <dialog class="win" id="project-window" aria-labelledby="win-title">
+    <div class="win__bar">
+      <span class="win__file"></span>
+      <span class="win__bar-right">
+        <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <button type="button" class="win__close" aria-label="Close project">×</button>
+      </span>
+    </div>
+    <div class="win__body"></div>
+  </dialog>
+
+  <footer class="foot"></footer>
+  </div>
+</body>
+</html>

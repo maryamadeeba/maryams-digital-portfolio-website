@@ -1,0 +1,12 @@
+# Build artifact (regenerated locally; not needed in the repo)
+maryam-portfolio.zip
+
+# Old site kept aside, and the local dev-server config
+archive/
+.claude/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

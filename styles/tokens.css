@@ -1,0 +1,65 @@
+/* Design tokens: every colour, font, border and shadow used on the site.
+   Look: neo-brutalist bento grid — thick black lines, hard offset shadows,
+   lime / hot pink / violet blocks, pastel retro UI windows, pixel stickers. */
+:root {
+  /* Core */
+  --ink: #121212;
+  --paper: #F4F1EA;        /* page background */
+  --cream: #FFFFFF;        /* card surface */
+  --lime: #C8F25A;
+  --pink: #FF85AD;
+  --violet: #6B4EFF;       /* white text on violet: 5.3:1 */
+  --violet-soft: #C9BDFF;
+
+  /* Pastel UI kit */
+  --blue: #8FD0F5;
+  --green: #8FE388;
+  --yellow: #FFD84D;
+  --coral: #FF7A5C;        /* fills only */
+  --lilac: #F4B8EC;
+  --mint: #CFF3EC;
+
+  /* Legacy names used by older components, mapped onto this palette */
+  --panel: #F4F1EA;
+  --green-dark: #6B4EFF;
+  --teal: #6B4EFF;
+  --teal-text: #5B3FE6;    /* violet text on white */
+  --sky: #8FD0F5;
+  --sand: #F4F1EA;
+  --mustard: #FFD84D;
+  --orange: #FF7A5C;
+  --pink-soft: #FF85AD;
+  --pink-pale: #FFD6E4;
+  --mint-bright: #C8F25A;
+  --peach: #FFC9A3;
+  --wood: #C0844F;
+  --brown: #C0844F;
+
+  /* Text on light backgrounds (all ≥ 4.5:1 on white and paper) */
+  --text-body: #333333;
+  --text-muted: #555555;
+  --text-rust: #A2461F;
+  --text-rose: #B1336A;
+
+  /* Type */
+  --f-head: 'Archivo Black', 'Arial Black', system-ui, sans-serif;
+  --f-body: 'Space Mono', ui-monospace, monospace;
+  --f-mono: 'Space Mono', ui-monospace, monospace;
+  --f-pixel: 'Pixelify Sans', ui-monospace, monospace;
+
+  /* Shapes */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --line: var(--ink);
+  --border: 3px solid var(--ink);
+  --border-thin: 2px solid var(--ink);
+
+  /* Hard shadows */
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-md: 6px 6px 0 var(--ink);
+  --shadow-lg: 9px 9px 0 var(--ink);
+  --shadow-on: 6px 6px 0 var(--ink), 0 0 0 4px #FFFFFF, 0 0 0 8px var(--violet);
+
+  --focus: var(--violet);
+}

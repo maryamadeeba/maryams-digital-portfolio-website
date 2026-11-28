@@ -1,0 +1,65 @@
+/* ============ Motion ============
+   Everything animated lives here. All of it sits behind
+   prefers-reduced-motion: no-preference, and most of it behind the .motion
+   class that src/motion.js adds, so the page is complete without it. */
+
+/* Pixel cursor on mouse/trackpad devices */
+@media (pointer: fine) {
+  body { cursor: url('../assets/sprites/cursor.svg') 1 1, auto; }
+}
+
+/* Scroll progress: a thin orange bar under the header */
+.scroll-progress { position: absolute; left: 0; right: 0; bottom: -3px; height: 4px; background: var(--orange); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+
+/* Ticker strip between the hero and the map */
+.ticker { overflow: hidden; background: var(--mustard); border-top: var(--border); font-family: var(--f-mono); font-size: 14px; font-weight: 700; white-space: nowrap; padding: 10px 0; }
+.ticker__track { display: inline-flex; }
+.ticker__track span { padding-right: 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticker__track { animation: ticker 36s linear infinite; }
+  .ticker:hover .ticker__track { animation-play-state: paused; }
+
+  /* Scroll reveal: uses `translate` so element rotations (polaroids, stickers) survive */
+  .reveal { opacity: 0; translate: 0 28px; transition: opacity 0.6s ease, translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: var(--d, 0ms); }
+  .reveal.is-in { opacity: 1; translate: 0 0; }
+
+  /* Flowchart connectors draw downwards as each step arrives */
+  .map > li.reveal .vconn__line { transform: scaleY(0); transform-origin: 50% 0; transition: transform 0.45s ease 0.25s; }
+  .map > li.reveal .vconn__head { opacity: 0; transition: opacity 0.2s ease 0.6s; }
+  .map > li.reveal .hconn__line { transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s ease 0.35s; }
+  .map > li.is-in .vconn__line, .map > li.is-in .hconn__line { transform: none; }
+  .map > li.is-in .vconn__head { opacity: 1; }
+
+  /* Hero: name letters pop in, underline draws, subtitle types */
+  .motion .pop .ltr { display: inline-block; animation: pop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; animation-delay: calc(var(--i) * 45ms + 150ms); }
+  .motion .underlined img { clip-path: inset(0 100% 0 0); animation: draw 0.7s ease 0.85s forwards; }
+  .caret { display: inline-block; width: 0.45em; height: 0.9em; margin-left: 3px; vertical-align: -0.08em; background: currentColor; animation: blink 1s steps(1) infinite; }
+
+  /* Hero art */
+  .motion .loadbar__track--fill i { animation: cell-on 0.01s both; animation-delay: calc(var(--i) * 130ms + 400ms); }
+  .motion .spark { animation: twinkle 2.4s steps(2) infinite; }
+  .motion .spark--b { animation-delay: 1.2s; }
+  .motion .desk__cat { transform-origin: 50% 100%; animation: breathe 3.2s ease-in-out infinite; }
+  .motion .sticker--hero { animation: wobble 4s ease-in-out infinite; }
+
+  /* Cats hop when petted; the meow pops */
+  .cat__btn.hop img { animation: hop 0.45s cubic-bezier(0.3, 0.7, 0.4, 1.5); }
+  .meow:not([hidden]) { animation: bubble 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+
+  /* Gallery stickers float */
+  .motion .gstick--a, .motion .gstick--c { animation: float 3.6s ease-in-out infinite; }
+  .motion .gstick--b { animation: float 4.2s ease-in-out 0.6s infinite; }
+}
+
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes pop { from { opacity: 0; transform: translateY(0.5em) rotate(-8deg) scale(0.6); } }
+@keyframes draw { to { clip-path: inset(0 0 0 0); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes cell-on { from { opacity: 0.15; } to { opacity: 1; } }
+@keyframes twinkle { 50% { opacity: 0.35; transform: scale(0.8); } }
+@keyframes breathe { 50% { transform: scaleY(1.04); } }
+@keyframes wobble { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(2deg) translateY(-4px); } }
+@keyframes hop { 40% { transform: translateY(-18px); } 70% { transform: translateY(0) scaleY(0.94); } }
+@keyframes bubble { from { opacity: 0; transform: translateX(-10%) scale(0.6); } }
+@keyframes float { 50% { translate: 0 -8px; } }

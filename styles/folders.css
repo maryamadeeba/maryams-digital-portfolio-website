@@ -1,0 +1,87 @@
+/* ============ Project folders ============
+   Layers, back to front: folder back + tab, paper sheets, folder front.
+   Hover / focus opens the flap and fans the papers up (only when motion is allowed). */
+.folders { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 28px; }
+.folders--home { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.folder-item { min-width: 0; }
+
+.folder { position: relative; display: block; width: 100%; padding: 92px 0 0; background: none; border: 0; text-align: left; color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; }
+.folder:hover { color: var(--ink); }
+
+.folder__back { position: absolute; left: 0; right: 0; top: 40px; bottom: 0; background: var(--back); border: var(--border); box-shadow: var(--shadow-md); }
+.folder__tab, .folder__tab::after { position: absolute; clip-path: polygon(0 0, calc(100% - 18px) 0, calc(100% - 18px) 6px, calc(100% - 12px) 6px, calc(100% - 12px) 12px, calc(100% - 6px) 12px, calc(100% - 6px) 18px, 100% 18px, 100% 100%, 0 100%); }
+.folder__tab { left: -3px; top: -27px; width: 46%; height: 27px; background: var(--ink); }
+.folder__tab::after { content: ''; left: 3px; top: 3px; right: 3px; bottom: 0; background: var(--back); }
+
+.folder__papers { position: absolute; left: 7%; right: 7%; top: 22px; height: 150px; z-index: 1; }
+.paper { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; overflow: hidden; background: var(--cream); background-image: repeating-linear-gradient(transparent 0 14px, rgba(27, 26, 31, 0.07) 14px 15px); border: var(--border-thin); box-shadow: 2px 2px 0 rgba(27, 26, 31, 0.25); font-family: var(--f-mono); font-size: 11px; line-height: 15px; transform: translateY(var(--py, 0)) rotate(var(--pr, 0deg)); }
+.paper--1 { --pr: -2deg; }
+.paper--2 { --pr: 3deg; --py: 6px; background-color: var(--sand); }
+.paper--3 { --pr: -5deg; --py: 10px; background-color: var(--pink-pale); }
+.paper__name { font-weight: 700; }
+.paper__text { color: var(--text-body); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+.folder__front { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 10px; min-height: 196px; padding: 16px 16px 14px; background-color: var(--front); background-image: radial-gradient(rgba(27, 26, 31, 0.1) 1px, transparent 1.4px); background-size: 6px 6px; border: var(--border); box-shadow: var(--shadow-md); transform-origin: 50% 100%; }
+.folder__label { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; max-width: 100%; padding: 3px 8px; background: var(--cream); border: var(--border-thin); font-family: var(--f-mono); font-size: 12px; font-weight: 700; color: var(--ink); }
+.folder__label > span { min-width: 0; overflow-wrap: anywhere; }
+.folder__title { font-family: var(--f-head); font-weight: 800; font-size: 24px; line-height: 28px; overflow-wrap: anywhere; }
+.folder__meta { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--f-mono); font-size: 11px; font-weight: 700; }
+.folder__meta span { padding: 2px 6px; background: rgba(255, 253, 248, 0.75); border: var(--border-thin); overflow-wrap: anywhere; }
+.folder__open { margin-top: auto; align-self: flex-end; font-family: var(--f-mono); font-size: 13px; font-weight: 700; }
+.folder__star { position: absolute; z-index: 3; right: -8px; top: 74px; padding: 3px 8px; background: var(--orange); border: var(--border-thin); box-shadow: var(--shadow-sm); font-family: var(--f-mono); font-size: 11px; font-weight: 700; color: var(--ink); transform: rotate(8deg); }
+
+/* The dark "see all" folder */
+.folder--all .folder__front { color: var(--cream); background-image: radial-gradient(rgba(255, 253, 248, 0.1) 1px, transparent 1.4px); box-shadow: 6px 6px 0 var(--orange); }
+.folder--all .folder__meta span { background: transparent; border-color: var(--cream); }
+.folder--all:hover { color: var(--cream); }
+.folder--all .paper__text { font-size: 18px; line-height: 22px; font-weight: 700; color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1.25); }
+  .folder__front { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .folder__star { transition: transform 0.35s ease; }
+  .folder:hover .folder__front, .folder:focus-visible .folder__front { transform: perspective(700px) rotateX(-16deg) translateY(2px); }
+  .folder:hover .paper--1, .folder:focus-visible .paper--1 { --py: -48px; --pr: -4deg; }
+  .folder:hover .paper--2, .folder:focus-visible .paper--2 { --py: -30px; --pr: 6deg; }
+  .folder:hover .paper--3, .folder:focus-visible .paper--3 { --py: -14px; --pr: -9deg; }
+  .folder:hover .folder__star, .folder:focus-visible .folder__star { transform: rotate(-4deg) scale(1.08); }
+}
+
+/* ============ Window dialog (project README + photo viewer) ============ */
+.win { width: min(780px, calc(100% - 24px)); max-height: calc(100dvh - 40px); padding: 0; margin: auto; border: var(--border); box-shadow: var(--shadow-lg); background: var(--cream); color: var(--ink); overflow: hidden; }
+.win[open] { display: flex; flex-direction: column; }
+.win::backdrop { background: rgba(27, 26, 31, 0.6); }
+.win__bar { --focus: var(--cream); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 6px 14px; background: var(--teal-text); border-bottom: var(--border); color: var(--cream); font-family: var(--f-mono); font-size: 13px; font-weight: 700; flex-shrink: 0; }
+.win__file { min-width: 0; overflow-wrap: anywhere; }
+.win__bar-right { display: flex; align-items: center; gap: 10px; }
+.win__close { width: 44px; height: 40px; flex-shrink: 0; background: var(--pink); border: var(--border-thin); color: var(--ink); font-size: 24px; font-weight: 700; line-height: 1; cursor: pointer; }
+.win__body { padding: 24px 28px 28px; overflow: auto; display: flex; flex-direction: column; }
+.win__title { margin-top: 6px; font-family: var(--f-head); font-weight: 800; font-size: 34px; line-height: 40px; overflow-wrap: anywhere; }
+.win__body .card__foot { margin-top: 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  .win[open] { animation: win-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1.2); }
+  .win[open]::backdrop { animation: fade-in 0.2s ease; }
+}
+@keyframes win-in { from { opacity: 0; transform: translateY(18px) scale(0.96); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* ============ Projects page ============ */
+.page-hero { margin-bottom: 40px; }
+.crumb { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 12px; font-family: var(--f-mono); font-size: 13px; font-weight: 700; }
+.page-title { font-family: var(--f-head); font-weight: 800; font-size: 56px; line-height: 60px; letter-spacing: -0.02em; }
+.console--light { margin: 0 0 20px; max-width: 640px; }
+.sec-intro--ink { color: var(--text-body); }
+
+@media (max-width: 1100px) {
+  .folders--home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  .folders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .folders, .folders--home { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .page-title { font-size: 38px; line-height: 42px; }
+  .win__body { padding: 20px 18px 22px; }
+  .win__title { font-size: 27px; line-height: 32px; }
+  .folder__star { right: 6px; }
+}

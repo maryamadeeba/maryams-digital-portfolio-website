@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Maryam Adeeba</title>
+  <meta name="description" content="Maryam Adeeba's experience, certifications, hobbies, and the three cats on her QA team.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@500;700&display=swap">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="styles/folders.css">
+  <link rel="stylesheet" href="styles/motion.css">
+  <link rel="stylesheet" href="styles/bento.css">
+  <link rel="icon" href="assets/sprites/folder.svg" type="image/svg+xml">
+  <script type="module" src="src/about-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experience">Skip to the experience</a>
+  <div class="page">
+  <header class="top"></header>
+
+  <main>
+    <section class="bento page-b" aria-labelledby="about-title">
+      <div class="cell cell--grid page-b__copy">
+        <a class="crumb" href="./#map"><span aria-hidden="true">←</span> back to the system map</a>
+        <div><span class="chip chip--violet">About me</span></div>
+        <h1 id="about-title" class="page-b__title">The person behind the program</h1>
+        <p class="page-b__intro">I'm Maryam, a data scientist and machine learning engineer from Lahore. I came to data science from an unusual direction: I started my own handcrafted gifting brand while studying Computer Science, then spent over a year as a Digital Marketing and Ecommerce Analyst for international brands. Running a business, and helping grow other people's, taught me to ask the business question first and the modelling question second.</p>
+        <ul class="plain principles">
+          <li>I start with the problem, not the algorithm.</li>
+          <li>I don't trust a result until I know what it's really measuring.</li>
+          <li>I explain findings in plain words, to a client, a professor panel or a full auditorium.</li>
+        </ul>
+        <p class="page-b__intro">Lately I'm most interested in search and recommendation systems, and how to make them more personalised and more diverse for people everywhere, not just the majority. My research looks at how generative AI handles creativity, and where it quietly makes everything look the same.</p>
+        <nav class="jump" aria-label="On this page"><a class="btn btn--sm" href="#experience">Experience <span aria-hidden="true">↓</span></a><a class="btn btn--sm" href="#certs">Certs <span aria-hidden="true">↓</span></a><a class="btn btn--sm" href="#life">Life <span aria-hidden="true">↓</span></a></nav>
+      </div>
+      <div class="cell cell--lime page-b__art" aria-hidden="true">
+        <div class="uiwin" style="--bar: var(--yellow)"><div class="uiwin__bar"><span class="uiwin__dots"><i></i><i></i><i></i></span><span>pets.json</span></div><div class="uiwin__body"><img class="px" src="assets/sprites/cat-calico.svg" alt="" width="72" height="72"><img class="px" src="assets/sprites/cat-orange.svg" alt="" width="72" height="72"><img class="px" src="assets/sprites/cat-grey.svg" alt="" width="72" height="72"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="sec sec--pink" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-head__left">
+            <img class="px" src="assets/sprites/cursor.svg" alt="" width="40" height="60">
+            <div><span class="eyebrow eyebrow--ink">~/maryam/experience.log</span><h2 id="experience-title">The path so far</h2></div>
+          </div>
+          <span class="badge" id="experience-count">PROCESS</span>
+        </div>
+        <div id="experience-mount"></div>
+      </div>
+    </section>
+
+    <!-- ============ CERTS ============ -->
+    <section id="certs" class="sec sec--teal" aria-labelledby="certs-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-head__left">
+            <img class="px" src="assets/sprites/medal.svg" alt="" width="40" height="44">
+            <div><span class="eyebrow">~/maryam/verify()</span><h2 id="certs-title">Certified &amp; recognised</h2></div>
+          </div>
+          <span class="badge">PROCESS · 3 records</span>
+        </div>
+        <ul class="grid3 plain">
+          <li class="card cert">
+            <div class="cert__icon" style="--bg:var(--sky)"><img class="px" src="assets/sprites/medal.svg" alt="" width="40" height="44"></div>
+            <div><span class="kicker">CERTIFICATE</span><h3>Google Data Analytics Professional Certificate</h3><p>Google, via Coursera.</p></div>
+          </li>
+          <li class="card cert">
+            <div class="cert__icon" style="--bg:var(--mint)"><img class="px" src="assets/sprites/chart.svg" alt="" width="48" height="32"></div>
+            <div><span class="kicker">ASSESSMENT</span><h3>NCST IT Skills Assessment</h3><p>82nd percentile of about 33,000 candidates.</p></div>
+          </li>
+          <li class="card cert">
+            <div class="cert__icon" style="--bg:var(--mustard)"><img class="px" src="assets/sprites/star.svg" alt="" width="44" height="36"></div>
+            <div><span class="kicker">PROGRAM · Cohort 4</span><h3>Aspire Leaders Program</h3><p>Accepted into Cohort 4, a fully funded six-week leadership program.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ LIFE ============ -->
+    <section id="life" class="sec">
+      <div class="wrap life-grid">
+        <div id="hobbies">
+          <div class="sec-head">
+            <div class="sec-head__left">
+              <img class="px" src="assets/sprites/scissors.svg" alt="" width="56" height="48">
+              <div><span class="eyebrow">~/maryam/hobbies()</span><h2 id="hobbies-title">while free_time:</h2></div>
+            </div>
+            <span class="badge">LOOP</span>
+          </div>
+          <div class="loop">
+            <span class="loop__rail" aria-hidden="true"></span>
+            <img class="loop__head" src="assets/sprites/arrowhead.svg" alt="" width="14" height="14" aria-hidden="true">
+            <ul class="plain loop__list">
+              <li class="hobby"><span class="hobby__icon" style="--bg:var(--pink-soft)"><img class="px" src="assets/sprites/scissors.svg" alt="" width="42" height="36"></span><span><strong>Scrapbooking</strong><span>Cutting, layering, taping. The habit that started a business.</span></span></li>
+              <li class="hobby"><span class="hobby__icon" style="--bg:var(--mustard)"><img class="px" src="assets/sprites/monitor.svg" alt="" width="42" height="35"></span><span><strong>Watching dramas &amp; seasons</strong><span>Unwinding with a good series between builds.</span></span></li>
+              <li class="hobby"><span class="hobby__icon" style="--bg:var(--sky)"><img class="px" src="assets/sprites/rocket.svg" alt="" width="42" height="39"></span><span><strong>Hackathons</strong><span>NASA Space Apps 2026, and whatever comes next.</span></span></li>
+              <li class="hobby"><span class="hobby__icon" style="--bg:var(--mint)"><img class="px" src="assets/sprites/pencil.svg" alt="" width="36" height="36"></span><span><strong>Reading &amp; learning</strong><span>Books, courses and papers, whatever I'm curious about next.</span></span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="cats">
+          <div class="sec-head">
+            <div class="sec-head__left">
+              <img class="px" src="assets/sprites/heart.svg" alt="" width="36" height="32">
+              <div><span class="eyebrow">~/maryam/pets.json</span><h2 id="cats-title">The QA team</h2></div>
+            </div>
+            <span class="badge">ARRAY · 3</span>
+          </div>
+          <p class="cats__intro">Three cats review every commit by sitting on the keyboard. Click one.</p>
+          <ul class="plain cats">
+            <li class="cat">
+              <p class="meow" id="meow-0" hidden>mrrp?</p>
+              <button type="button" class="cat__btn" data-meow="0" aria-pressed="false" aria-label="Pet Hazel, the grey, white and brown cat"><img class="px" src="assets/sprites/cat-calico.svg" alt="" width="112" height="112"></button>
+              <span class="cat__shelf" aria-hidden="true"></span>
+              <div class="cat__tag"><span class="kicker kicker--teal">pets[0]</span><strong>Hazel</strong><span>grey, white &amp; brown</span></div>
+            </li>
+            <li class="cat">
+              <p class="meow" id="meow-1" hidden>prrrrr.</p>
+              <button type="button" class="cat__btn" data-meow="1" aria-pressed="false" aria-label="Pet Simba, the orange tabby"><img class="px" src="assets/sprites/cat-orange.svg" alt="" width="112" height="112"></button>
+              <span class="cat__shelf" aria-hidden="true"></span>
+              <div class="cat__tag"><span class="kicker kicker--teal">pets[1]</span><strong>Simba</strong><span>orange tabby</span></div>
+            </li>
+            <li class="cat">
+              <p class="meow" id="meow-2" hidden>mew! (LGTM)</p>
+              <button type="button" class="cat__btn" data-meow="2" aria-pressed="false" aria-label="Pet Tim Tim, the all grey cat"><img class="px" src="assets/sprites/cat-grey.svg" alt="" width="112" height="112"></button>
+              <span class="cat__shelf" aria-hidden="true"></span>
+              <div class="cat__tag"><span class="kicker kicker--teal">pets[2]</span><strong>Tim Tim</strong><span>all grey</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cell cell--violet end-b" aria-labelledby="end-title">
+      <span class="starburst" aria-hidden="true"></span>
+      <h2 id="end-title">Let's build something amazing together.</h2>
+      <a class="node-term node-term--dark" href="./#contact">End: Let's build something</a>
+    </section>
+  </main>
+
+  <footer class="foot"></footer>
+  </div>
+</body>
+</html>
