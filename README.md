@@ -1,4 +1,4 @@
-# Maryam's Digital Portfolio 🐜✨
+# Maryam's Digital Portfolio ✨
 
 > A little corner of the internet you **read like a program**.
 > Models, apps, research, and a handmade gifting brand — built like code, wrapped like a gift.
@@ -11,7 +11,7 @@ it's less of a résumé and more of a tiny world you get to click around in.
 
 ---
 
-## 🎮 What makes it fun
+##  What makes it fun
 
 - **A flowchart you can run.** The home page is a little program — press `step()` and
   it traces a path through my work, printing console lines as it goes.
@@ -27,7 +27,7 @@ It's fully responsive, works with the keyboard, and respects `prefers-reduced-mo
 
 ---
 
-## 🗺️ The pages
+##  The pages
 
 | Page | What's inside |
 |---|---|
@@ -39,7 +39,7 @@ It's fully responsive, works with the keyboard, and respects `prefers-reduced-mo
 
 ---
 
-## 🧰 Built with
+##  Built with
 
 - **Plain HTML, CSS and vanilla JavaScript modules** — no framework, no build step, no dependencies.
 - All the content lives in one place: [`src/data/`](src/data/) (edit a project without touching markup).
@@ -60,7 +60,7 @@ It's fully responsive, works with the keyboard, and respects `prefers-reduced-mo
 
 ---
 
-## 🚀 Run it yourself
+##  Run it yourself
 
 You just need Python (for the little local server) and Node (for the tests).
 
